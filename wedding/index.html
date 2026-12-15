@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e0410">
+<title>Wedding Invitation</title>
+<meta name="description" content="You are cordially invited to our wedding celebration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ambient layers -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- music -->
+<audio id="bgm" loop preload="auto" playsinline></audio>
+<button id="musicBtn" class="music-btn" aria-label="Pause music" hidden>
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- scene rail -->
+<nav id="rail" class="rail" aria-label="Invitation scenes" hidden></nav>
+
+<!-- ============ 1. COVER ============ -->
+<section id="cover" class="cover" aria-label="Invitation cover">
+  <div class="cover-bg"></div>
+  <div class="cover-shade"></div>
+  <img class="corner tl" src="assets/floral-corner.png" alt="">
+  <img class="corner tr" src="assets/floral-corner.png" alt="">
+  <img class="lantern l1" src="assets/lantern.png" alt="">
+  <img class="lantern l2" src="assets/lantern.png" alt="">
+  <img class="lantern l3" src="assets/lantern.png" alt="">
+  <div class="cover-mandala"><img src="assets/chakra4.png" alt=""></div>
+  <div class="cover-content">
+    <p class="cv-om reveal" style="--d:.2s" data-cfg="coverBlessing"></p>
+    <p class="cv-sub reveal" style="--d:.5s">Together with their families</p>
+    <h1 class="cv-names">
+      <span class="gold-text script split" data-cfg="bride.name"></span>
+      <span class="cv-amp reveal" style="--d:1.4s">&amp;</span>
+      <span class="gold-text script split" data-cfg="groom.name"></span>
+      
+      
+    </h1>
+    
+    <img class="cv-divider reveal" style="--d:1.8s" src="assets/divider.png" alt="">
+    <p class="cv-invite reveal" style="--d:2.1s">invite you to the celebration of their wedding</p>
+    <p class="cv-date gold-text reveal" style="--d:2.4s" data-cfg="dateLong"></p>
+    <button id="openBtn" class="open-btn reveal" style="--d:2.8s">
+      <span class="ring"></span><span class="ring r2"></span>
+      <span class="label">Open Invitation</span>
+      <span class="hi">निमंत्रण खोलें</span>
+    </button>
+  </div>
+  <div class="gate-flash"></div>
+</section>
+
+<main id="story">
+
+<!-- ============ 2. GANESH VANDANA ============ -->
+<section class="scene scene-ganesh" id="s-ganesh" data-title="Ganesh Vandana">
+  <div class="bg-pattern"></div>
+  <img class="lantern ll" src="assets/lantern.png" alt="" data-parallax="-.05">
+  <img class="lantern lr" src="assets/lantern.png" alt="" data-parallax="-.08">
+  <div class="scene-inner">
+    <p class="eyebrow reveal" style="--d:.1s">॥ Ganesh Vandana ॥</p>
+    <div class="ganesh-stage reveal zoom" style="--d:.3s">
+      <div class="halo"><img src="assets/chakra3.png" alt=""></div>
+      <img class="ganesh-img" src="assets/ganeshji_img12.png" alt="Lord Ganesha" data-parallax=".03">
+    </div>
+    <p class="shloka hi gold-text reveal" style="--d:.7s" data-cfg="shloka"></p>
+    <p class="shloka-en reveal" style="--d:1s" data-cfg="shlokaEn"></p>
+    <div class="diyas reveal" style="--d:1.2s">
+      <img class="diya" src="assets/diya.png" alt="Diya">
+      <img class="diya mid" src="assets/diya.png" alt="Diya">
+      <img class="diya" src="assets/diya.png" alt="Diya">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ROYAL COUPLE ============ -->
+<section class="scene scene-couple" id="s-couple" data-title="The Couple">
+  <div class="bg-pattern"></div>
+  <img class="corner tl" src="assets/floral-corner.png" alt="">
+  <img class="corner br" src="assets/floral-corner.png" alt="">
+  <div class="scene-inner">
+    <p class="eyebrow reveal">Two Souls, One Destiny</p>
+    <div class="couple-grid">
+      <figure class="person reveal slide-l" style="--d:.2s">
+        <div class="arch-wrap"><img src="assets/Dhula_img.png" alt="The groom" data-parallax=".04"></div>
+        <figcaption>
+          <h2 class="script gold-text" data-cfg="groom.name"></h2>
+          <p class="full" data-cfg="groom.fullName"></p>
+          <p class="rel hi" data-cfg="groom.relationHi"></p>
+          <p class="par" data-cfg="groom.parents"></p>
+        </figcaption>
+      </figure>
+      <div class="amp-badge reveal zoom" style="--d:.9s">&amp;</div>
+      <figure class="person reveal slide-r" style="--d:.4s">
+        <div class="arch-wrap"><img src="assets/dulhan_img.png" alt="The bride" data-parallax="-.04"></div>
+        <figcaption>
+          <h2 class="script gold-text" data-cfg="bride.name"></h2>
+          <p class="full" data-cfg="bride.fullName"></p>
+          <p class="rel hi" data-cfg="bride.relationHi"></p>
+          <p class="par" data-cfg="bride.parents"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. INVITATION MESSAGE ============ -->
+<section class="scene scene-message" id="s-message" data-title="Invitation">
+  <div class="scene-inner">
+    <div class="frame">
+      <span class="frame-line"></span>
+      <img class="corner tl" src="assets/floral-corner.png" alt="">
+      <img class="corner tr" src="assets/floral-corner.png" alt="">
+      <img class="corner bl" src="assets/floral-corner.png" alt="">
+      <img class="corner br" src="assets/floral-corner.png" alt="">
+      <div class="frame-body">
+        <p class="msg-title hi reveal" style="--d:.1s" data-cfg="message.titleHi"></p>
+        <img class="divider reveal" style="--d:.3s" src="assets/divider.png" alt="">
+        <div id="msgLines" class="msg-lines hi"></div>
+        <img class="divider reveal" src="assets/divider.png" alt="" style="--d:1.9s">
+        <p class="msg-en reveal" style="--d:2.1s" data-cfg="message.en"></p>
+        <p class="msg-date gold-text-dark reveal" style="--d:2.4s" data-cfg="dateLong"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. EVENTS ============ -->
+<section class="scene scene-events" id="s-events" data-title="Celebrations">
+  <div class="bg-pattern"></div>
+  <div class="scene-inner wide">
+    <p class="eyebrow reveal">Wedding Celebrations</p>
+    <h2 class="sec-title script gold-text reveal" style="--d:.15s">Join us for the festivities</h2>
+    <div class="events-wrap reveal" style="--d:.3s">
+      <button class="ev-arrow prev" aria-label="Previous event">&#8249;</button>
+      <div id="events" class="events" tabindex="0"></div>
+      <button class="ev-arrow next" aria-label="Next event">&#8250;</button>
+    </div>
+    <p class="swipe-hint reveal" style="--d:.8s">swipe &rarr;</p>
+  </div>
+</section>
+
+<!-- ============ 6. VENUE ============ -->
+<section class="scene scene-venue" id="s-venue" data-title="Venue">
+  <div class="venue-bg" data-parallax="-.06"></div>
+  <div class="venue-shade"></div>
+  <div class="scene-inner">
+    <p class="eyebrow reveal">The Venue</p>
+    <h2 class="venue-name script gold-text reveal" style="--d:.15s" data-cfg="venue.name"></h2>
+    <img class="divider reveal" style="--d:.3s" src="assets/divider.png" alt="">
+    <p class="venue-addr reveal" style="--d:.45s" data-cfg="venue.address"></p>
+    <p class="venue-note reveal" style="--d:.55s" data-cfg="venue.note"></p>
+    <a id="mapBtn" class="gold-btn reveal" style="--d:.7s" target="_blank" rel="noopener">
+      <span>View on Google Maps</span>
+    </a>
+    <div class="countdown reveal" style="--d:.9s" id="countdown" aria-live="off">
+      <div><b id="cdD">00</b><small>Days</small></div>
+      <div><b id="cdH">00</b><small>Hours</small></div>
+      <div><b id="cdM">00</b><small>Mins</small></div>
+      <div><b id="cdS">00</b><small>Secs</small></div>
+    </div>
+    <p class="cd-cap reveal" style="--d:1s">until we say &ldquo;I do&rdquo;</p>
+  </div>
+</section>
+
+<!-- ============ 7. GALLERY ============ -->
+<section class="scene scene-gallery" id="s-gallery" data-title="Gallery">
+  <div class="bg-pattern"></div>
+  <div class="scene-inner">
+    <p class="eyebrow reveal">Our Moments</p>
+    <h2 class="sec-title script gold-text reveal" style="--d:.15s">Photo Gallery</h2>
+    <div class="gal reveal" style="--d:.3s">
+      <div class="gal-stage" id="galStage" aria-roledescription="carousel"></div>
+      <button class="gal-btn prev" aria-label="Previous photo">&#8249;</button>
+      <button class="gal-btn next" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div class="gal-dots" id="galDots"></div>
+  </div>
+</section>
+
+<!-- ============ 8. RSVP ============ -->
+<!-- ============ 8. RSVP ============ -->
+<section class="scene scene-rsvp" id="s-rsvp" data-title="RSVP">
+  <div class="scene-inner">
+    <div class="frame frame-rsvp">
+      <span class="frame-line"></span>
+      <img class="corner tl" src="assets/floral-corner.png" alt="">
+      <img class="corner br" src="assets/floral-corner.png" alt="">
+      <div class="frame-body">
+        <p class="eyebrow dark reveal">Kindly Respond</p>
+        <h2 class="sec-title script gold-text-dark reveal" style="--d:.1s">RSVP</h2>
+        <div class="rsvp-swap" id="rsvpSwap">
+        <form id="rsvpForm" class="rsvp-form reveal" style="--d:.25s" autocomplete="off" novalidate>
+          <label>Your name
+            <input id="gName" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+          </label>
+          <label>Number of guests
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Fewer guests">&minus;</button>
+              <input id="gCount" name="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+              <button type="button" data-step="1" aria-label="More guests">+</button>
+            </div>
+          </label>
+          <fieldset>
+            <legend>Will you attend?</legend>
+            <label class="choice"><input type="radio" name="attend" value="yes" checked><span>Joyfully accept</span></label>
+            <label class="choice"><input type="radio" name="attend" value="no"><span>Regretfully decline</span></label>
+          </fieldset>
+          <label>A blessing for the couple <em>(optional)</em>
+            <textarea id="gNote" rows="2" placeholder="Write your wishes"></textarea>
+          </label>
+          <p id="rsvpErr" class="rsvp-err" role="alert"></p>
+          <button type="submit" class="gold-btn wa"><span>Confirm on WhatsApp</span></button>
+        </form>
+        <div class="ty" id="tyBox" role="status" hidden>
+          <p class="ty-orn" aria-hidden="true"><span>&#10022;</span></p>
+          <h3 class="ty-title script" id="tyTitle" tabindex="-1">Thank You, <span id="tyName"></span>! <span class="ty-heart">&#10084;&#65039;</span></h3>
+          <p class="ty-lead" id="tyLead"></p>
+          <p class="ty-text" id="tyText"></p>
+          <p class="ty-close" id="tyClose"></p>
+          <p class="ty-hint">Please tap <b>Send</b> in WhatsApp.<br><a id="tyWa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a></p>
+          <button type="button" class="ty-again" id="tyAgain">Fill Again</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. GRAND FINALE ============ -->
+<section class="scene scene-finale" id="s-finale" data-title="Blessings">
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="bg-pattern"></div>
+  <div class="scene-inner">
+    <div class="finale-stage reveal zoom">
+      <div class="halo"><img src="assets/chakra_5.png" alt=""></div>
+      <img class="finale-img" src="assets/Mandap_img1.png" alt="The royal couple">
+    </div>
+    <p class="blessing hi gold-text reveal" style="--d:.5s" data-cfg="finale.blessingHi"></p>
+    <p class="blessing-en reveal" style="--d:.8s" data-cfg="finale.blessingEn"></p>
+    <h2 class="fin-names script gold-text reveal" style="--d:1.1s"><span data-cfg="bride.name"></span> &amp; <span data-cfg="groom.name"></span></h2>
+    <p class="hashtag reveal" style="--d:1.3s" data-cfg="finale.hashtag"></p>
+    <p class="hashtagtwo reveal" style="--d:1.4s" data-cfg="finale.hashtagtwo"></p>
+    <p class="family reveal" style="--d:1.5s" data-cfg="finale.familyLine"></p>
+    <button id="replayBtn" class="ghost-btn reveal" style="--d:1.8s">&#8635; Replay Invitation</button>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
